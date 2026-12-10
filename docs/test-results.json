@@ -1,9 +1,10 @@
 {
-  "checked": "2026-12-10T14:49:30.851Z",
+  "checked": "2026-12-10T15:01:27.012Z",
   "browser": "Chrome headless, mobile viewport (not physical iPhone)",
   "checks": [
     "mobile app + map + five navigation sections",
     "date selection filters timeline + map",
+    "simple itinerary has no map or minute delay warnings",
     "restaurant details + menu + honest rating label",
     "walking connection + Google directions",
     "completion + reload persistence",
@@ -19,6 +20,7 @@
     "second app hotel + isolated data + supplied Ginza package cost",
     "320/375/390px: all five views have no horizontal overflow",
     "offline reload retains app + checklist + expenses",
+    "dedicated daily map + location selection + optional airport",
     "desktop split map + timeline",
     "no JavaScript runtime errors",
     "corrupted local data recovers to defaults"
