@@ -1,0 +1,27 @@
+{
+  "checked": "2026-12-10T14:35:44.740Z",
+  "browser": "Chrome headless, mobile viewport (not physical iPhone)",
+  "checks": [
+    "mobile app + map + five navigation sections",
+    "date selection filters timeline + map",
+    "restaurant details + menu + honest rating label",
+    "walking connection + Google directions",
+    "completion + reload persistence",
+    "manual reordering survives note edits",
+    "new rest stop adds and recalculates",
+    "Akachan Honpo move date + time + duration + recomputation",
+    "cancel retains record + restore",
+    "six adult Shibuya Sky admission included",
+    "expense create + JPY to KRW conversion",
+    "expense edit + currency + persistence",
+    "expense deletion",
+    "preparation checklist + persistence",
+    "second app hotel + isolated data + supplied Ginza package cost",
+    "320/375/390px: all five views have no horizontal overflow",
+    "offline reload retains app + checklist + expenses",
+    "desktop split map + timeline",
+    "no JavaScript runtime errors",
+    "corrupted local data recovers to defaults"
+  ],
+  "errors": []
+}
