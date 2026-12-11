@@ -1,3 +1,4 @@
+import {TOYOSU_ROUTES} from './toyosu-routes.js';
 // Generated routing data. OSM road/foot geometries; durations are planning estimates.
 export const ROUTES = {
   "kinshicho": {
@@ -75128,3 +75129,5 @@ export const ROUTES = {
     }
   }
 };
+
+Object.assign(ROUTES.ginza,TOYOSU_ROUTES);

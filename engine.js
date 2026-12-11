@@ -9,7 +9,7 @@ export function fmt(value) { const n=Math.max(0,Math.round(Number(value)||0)); r
 export function googleDirections(a,b,mode='walk') {
  const query=p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lng)?`${p.lat},${p.lng}`:p?.name||'';
  const m={walk:'walking',taxi:'driving',van:'driving',metro:'transit',jr:'transit',skyliner:'transit',flight:'transit'}[mode]||'transit';
- return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(query(a))}&destination=${encodeURIComponent(query(b))}&travelmode=${m}`;
+ return `https://www.google.com/maps/dir/?api=1&hl=ko&origin=${encodeURIComponent(query(a))}&destination=${encodeURIComponent(query(b))}&travelmode=${m}`;
 }
 function directDistance(a,b) {
  if (![a?.lat,a?.lng,b?.lat,b?.lng].every(Number.isFinite)) return null;
