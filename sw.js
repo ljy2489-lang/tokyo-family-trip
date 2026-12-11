@@ -1,4 +1,4 @@
-const CACHE='tokyo-family-shell-v4';
+const CACHE='tokyo-family-shell-v5';
 const FILES=['./','index.html','kinshicho/','ginza/','kinshicho/manifest.json','ginza/manifest.json','app.js','styles.css','engine.js','storage.js','data/trip.js','data/attractions.js','data/restaurants.js','data/photos.js','data/routes.js','data/toyosu-routes.js','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','assets/tokyo-cover.svg','vendor/leaflet.js','vendor/leaflet.css','vendor/lucide.js'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('tokyo-family-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

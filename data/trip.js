@@ -2,10 +2,10 @@ export const CHECKED = '2026-12-10';
 export const DAYS = [
   {id:'d1',date:'2027-02-07',title:'아사쿠사, 전통과 빛',short:'아사쿠사 · 스카이트리',color:'#527D65',theme:'전통문화 · 랜드마크 야경 · 가족 쇼핑'},
   {id:'d2',date:'2027-02-08',title:'숲에서 도시의 하늘까지',short:'메이지신궁 · 시부야',color:'#426E9C',theme:'숲 산책 · 패션 · 일몰 전망대'},
-  {id:'d3',date:'2027-02-09',title:'긴자의 하루, 도쿄의 밤',short:'츠키지 · 긴자 · 도쿄타워',color:'#C78642',theme:'먹거리 · 백화점 · 아기용품'},
+  {id:'d3',date:'2027-02-09',title:'긴자의 하루, 도쿄의 밤',short:'츠키지 · 긴자 · 도쿄타워',color:'#9E6428',theme:'먹거리 · 백화점 · 아기용품'},
   {id:'d4',date:'2027-02-10',title:'다시, 우리 집으로',short:'나리타 · 인천',color:'#7A8186',theme:'여유 있게 공항으로'},
 ];
-export const THEMES={sight:{name:'관광·산책',color:'#527D65',icon:'tree-pine'},night:{name:'야경·랜드마크',color:'#182B40',icon:'sparkles'},food:{name:'음식·카페',color:'#C78642',icon:'utensils'},shopping:{name:'쇼핑',color:'#8874A4',icon:'shopping-bag'},neutral:{name:'교통·숙소·휴식',color:'#777D81',icon:'coffee'}};
+export const THEMES={sight:{name:'관광·산책',color:'#527D65',icon:'tree-pine'},night:{name:'야경·랜드마크',color:'#182B40',icon:'sparkles'},food:{name:'음식·카페',color:'#9E6428',icon:'utensils'},shopping:{name:'쇼핑',color:'#8874A4',icon:'shopping-bag'},neutral:{name:'교통·숙소·휴식',color:'#5F666B',icon:'coffee'}};
 export const VARIANTS={
  kinshicho:{id:'kinshicho',label:'긴시초 베이스',hotelName:'케이세이 리치몬드 호텔 도쿄 긴시초',hotelId:'hotel',baseKRW:3280458,perAdult:546743,rating:'트립닷컴 참고 9.1/10 · 사용자 제공',airportStation:'긴시초',subtitle:'도쿄의 동쪽에서 시작하는 가족의 나흘'},
  ginza:{id:'ginza',label:'긴자 베이스',hotelName:'긴자 인터내셔널 호텔',hotelId:'ginzaHotel',baseKRW:3768774,perAdult:628129,rating:'제공 상품 참고 9.1/10 · 리뷰 743개 · 실시간 미확인',airportStation:'신바시',subtitle:'긴자의 골목에서 시작하는 가족의 나흘'},

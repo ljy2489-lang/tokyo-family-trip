@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-11T02:46:37.370Z",
+  "checked": "2026-12-11T03:53:01.952Z",
   "browser": "Chrome headless, mobile viewport (not physical iPhone)",
   "checks": [
     "mobile app + map + five navigation sections",
@@ -8,6 +8,7 @@
     "restaurant details + menu + honest rating label",
     "walking connection + Google directions",
     "completion + reload persistence",
+    "edit controls appear only in schedule management",
     "manual reordering survives note edits",
     "new rest stop adds and recalculates",
     "Akachan Honpo move date + time + duration + recomputation",
