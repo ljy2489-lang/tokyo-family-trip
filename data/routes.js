@@ -75131,3 +75131,7 @@ export const ROUTES = {
 };
 
 Object.assign(ROUTES.ginza,TOYOSU_ROUTES);
+for(const routes of Object.values(ROUTES)){
+ routes['cheongju>narita3:flight']={minutes:130,km:null,fareYen:null,transfers:0,geometry:null,kind:'flight',verified:true,label:'RF322 · 청주 09:45 → 나리타 11:55',source:'사용자 제공 예약 화면 · 2026-12-11 확인'};
+ routes['narita3>cheongju:flight']={minutes:155,km:null,fareYen:null,transfers:0,geometry:null,kind:'flight',verified:true,label:'RF323 · 나리타 T3 18:55 → 청주 21:30',source:'사용자 제공 예약 화면 · 2026-12-11 확인'};
+}

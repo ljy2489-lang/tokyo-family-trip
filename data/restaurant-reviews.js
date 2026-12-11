@@ -1,0 +1,9 @@
+// Search-visible review snapshots, checked 2026-12-11. Not live Google Maps/API values.
+export const RESTAURANT_REVIEWS={
+ imahan:{value:4.5,reviews:2478,provider:'Google 재게시 참고',url:'https://restaurantguru.com/Asakusa-Imahan-Taito',pros:['부드러운 와규와 스키야키 맛','전통적인 분위기·친절한 조리 안내'],cons:['저녁 가격이 높고 서비스료가 추가될 수 있음','예약 없이 방문하면 긴 대기 가능'],family:'성인6+아기는 1층 테이블 배치·유아 의자 확인 후 예약. 일반 저녁 정식은 9,680엔부터로 점심 메뉴와 구분.'},
+ jangara:{value:4.6,reviews:2450,provider:'Google 재게시 참고',url:'https://spinach.guide/venues/kyushu-jangara-ramen-harajuku-73741/',pros:['진한 돈코츠 국물·여러 종류의 라멘','채식 메뉴 선택 가능·주문 편의'],cons:['작은 매장과 점심 대기','국물의 진함·기름기는 취향 차이'],family:'일행7명 동시 착석과 유모차 보관은 미확인. 대기가 길면 분리 식사 또는 대체 식당을 고려.'},
+ d47:{value:4.1,reviews:699,provider:'Google 재게시 참고',url:'https://wanderlog.com/place/details/418842/d47食堂--d47酒場',pros:['시부야 전망·차분한 실내 분위기','일본 지역별 제철 요리와 정성스러운 반찬'],cons:['가격이 다소 높다는 평가','혼잡 시간대 대기·담백한 맛은 취향 차이'],family:'시부야 스카이 뒤 가까운 실내 식사 장소. 6인+아기 좌석·유아 시설과 당일 메뉴는 예약 문의.'},
+ sushizanmai:{value:4.2,reviews:350,provider:'Tripadvisor 참고',url:'https://www.tripadvisor.com/Restaurant_Review-g14129610-d3597142-Reviews-Sushizanmai_Main_Store-Tsukiji_Chuo_Tokyo_Tokyo_Prefecture_Kanto.html',pros:['참치·초밥의 맛과 다양한 메뉴','태블릿 주문·테이블석 등 이용 편의'],cons:['관광객이 많고 혼잡·대기 가능','주문 구성에 따라 식비가 커짐'],family:'츠키지4-11-9 본점 기준. 예약 불가 안내이므로 테이블 대기 확인. 임산부는 익힌 메뉴 중심으로 선택. 구글 재게시 자료는4.2~4.3점으로 수집 시점 차이가 있어 단일 최신값으로 표시하지 않음.'},
+ keitei:{value:4.5,reviews:34,provider:'Tripadvisor 참고',url:'https://www.tripadvisor.jp/Restaurant_Review-g14129573-d1658257-Reviews-Keitei_Matsuya_Ginza-Ginza_Chuo_Tokyo_Tokyo_Prefecture_Kanto.html',pros:['돈카츠와 정식 구성에 대한 호평','백화점 안에서 쇼핑과 식사를 연결하기 편함'],cons:['일반 돈카츠 체인보다 높은 가격대','예약 불가·38석이라 단체는 대기 가능'],family:'백화점 공식 안내에 어린이 메뉴·유아 의자 있음. 유모차 접근은 직원에게 문의. 가족 여행 편의 측면에서 유지할 만한 선택.'}
+};
+export const REVIEW_CHECKED='2026-12-11';

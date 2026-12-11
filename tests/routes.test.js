@@ -16,10 +16,10 @@ for(const variant of ['kinshicho','ginza']){
   }
   assert.equal(ROUTES[variant]['incheon>narita2:flight'].minutes,135);
  });
- test(`${variant}: default day4 uses actual road route and surfaces the 08:00 target if late`,()=>{
+ test(`${variant}: default day4 keeps transport undecided and uses the confirmed afternoon target`,()=>{
   const r=ROUTES[variant]['hotel>narita3:van'];assert.equal(r.kind,'road');assert.ok(r.km>40);
-  const result=computeDay(makeDays(variant)[3],places,ROUTES[variant]);assert.ok(result.rows.find(x=>x.place.id==='narita3').travel.geometry.length>10);
-  const airport=result.rows.find(x=>x.place.id==='narita3');if(airport.start>480)assert.ok(result.warnings.some(w=>w.includes('08:00')));
+  const result=computeDay(makeDays(variant)[3],places,ROUTES[variant]);const airport=result.rows.find(x=>x.place.id==='narita3');
+  assert.equal(airport.travel.geometry,null);assert.equal(airport.travel.mode,'airport');assert.ok(!result.warnings.some(w=>w.includes('08:00')));
  });
  test(`${variant}: changed sequence has an honest fallback when no path is saved`,()=>{
   const t=travel(places.meiji,places.narita3,'metro',ROUTES[variant]);assert.equal(t.known,false);assert.equal(t.geometry,null);assert.equal(t.km,null);
@@ -30,6 +30,6 @@ for(const variant of ['kinshicho','ginza']){
  });
  test(`${variant}: unquoted airport travel remains missing and cafe is separate from admission`,()=>{
   const x=budget(makeDays(variant),places,ROUTES[variant],{airportOneWay:null,baseKRW:0,skyTicket:3400});
-  assert.ok(x.missing.some(w=>w.includes('van')));assert.ok(x.cafe.min>=10800);assert.equal(x.baseKRW,0);
+  assert.ok(x.missing.some(w=>w.includes('airport')));assert.ok(x.cafe.min>=10800);assert.equal(x.baseKRW,0);
  });
 }

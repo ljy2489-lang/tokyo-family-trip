@@ -19,6 +19,7 @@ function directDistance(a,b) {
 }
 export function travel(a,b,mode='walk',routes={}) {
  if (!a||!b||a.id===b.id) return {minutes:0,km:0,directKm:0,fareYen:0,transfers:0,geometry:null,kind:mode==='walk'?'walk':'schematic',mode,known:true,estimated:false,label:'이동 없음'};
+ if(mode==='airport')return {minutes:90,km:null,directKm:directDistance(a,b),fareYen:null,transfers:0,geometry:null,kind:'schematic',mode,known:false,estimated:true,label:'공항 이동수단 미정 · 90분은 계획용 여유. 실제 노선·시간·요금 별도 선택'};
  let found=routes[`${a.id}>${b.id}:${mode}`],reverse=false;
  if (!found&&['walk','taxi'].includes(mode)) { found=routes[`${b.id}>${a.id}:${mode}`]; reverse=!!found; }
  if (found && Number.isFinite(found.minutes)) {
@@ -45,7 +46,8 @@ export function computeDay(day,places,routes={}) {
   rows.push({stop,place,arrive,start,depart,travel:incoming,late});
   if(late) warnings.push(`${place.name}: 목표 ${fmt(planned)}보다 ${late}분 늦음`);
   if(previous&&!incoming.known) warnings.push(`${previous.place.name} → ${place.name}: ${incoming.label}`);
-  if (place.category==='airport' && /나리타|narita/i.test(place.name) && (day.date==='2027-02-10'||/4$/.test(String(day.id))) && start>480) warnings.push(`나리타 제3터미널 08:00 도착 목표 초과 (${fmt(start)} 도착)`);
+  const airportTarget=Number.isFinite(day.airportTarget)?day.airportTarget:480;
+  if (place.category==='airport' && /나리타|narita/i.test(place.name) && (day.date==='2027-02-10'||/4$/.test(String(day.id))) && start>airportTarget) warnings.push(`나리타 제3터미널 ${fmt(airportTarget)} 도착 목표 초과 (${fmt(start)} 도착)`);
   if (/시부야\s*스카이|shibuya\s*sky/i.test(place.name) && start>990) warnings.push(`${place.name} 16:30 입장 목표 초과 (${fmt(start)} 시작)`);
  }
  let continuous=0,continuousWarned=false;

@@ -77,7 +77,7 @@ export const RESTAURANTS = [
     mealRange:[2000,4000],notes:['사용자 예산 ¥2,000~4,000은 주문 구성에 따라 초과할 수 있습니다. 특선 세트는 ¥5,148.', '날생선이 부담스러우면 달걀·익힌 새우·구이 등 조리법을 직원에게 확인 후 주문하세요.'],
   }),
   base({
-    id:'keitei',name:'게이테이 마쓰야 긴자점',ja:'恵亭 松屋銀座店',en:'Keitei Matsuya Ginza',score:4.4,foodType:'돈카츠 정식',
+    id:'keitei',name:'케이테이 마츠야 긴자점',ja:'恵亭 松屋銀座店',en:'Keitei Matsuya Ginza',score:4.4,foodType:'돈카츠 정식',
     lat:35.67237,lng:139.76645,address:'東京都中央区銀座3-6-1 松屋銀座本店8F',description:'마쓰야 긴자 8층 돈카츠 식당. 공식 안내는 38석·전석 금연·예약 불가입니다.',
     highlights:['백화점 8층', '전석 금연', '좌석 예약 불가'],hours:'11:00~22:00 (L.O.21:00). 일요일·연휴 마지막 날 21:30까지 (L.O.20:30).',closed:'마쓰야 긴자 휴관일에 준함.',
     official:'https://wako-group.co.jp/shop/detai/shop_1128/',sources:[source('공식 점포·시설·지도','https://wako-group.co.jp/shop/detai/shop_1128/'),source('공식 점포에서 연결된 그랜드 메뉴 PDF','https://wako-group.co.jp/wp/wp-content/uploads/2025/11/ginza_grand.pdf')],
