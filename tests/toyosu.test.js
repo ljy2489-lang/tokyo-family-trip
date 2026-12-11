@@ -7,7 +7,7 @@ import {ROUTES} from '../data/routes.js';
 test('Ginza shopping and dinner stay in Toyosu; Kinshicho version retains its local shop',()=>{
  const ginza=trip.makeDays('ginza')[2].stops;
  assert.equal(ginza.find(s=>s.id==='d3-aka').placeId,'akachan-toyosu');
- assert.equal(ginza.find(s=>s.id==='d3-dinner').placeId,'toyosu-dinner');
+ assert.equal(ginza.find(s=>s.id==='d3-dinner').placeId,'bubbagump-toyosu');
  assert.equal(trip.makeDays('kinshicho')[2].stops.find(s=>s.id==='d3-aka').placeId,'akachan');
  assert.ok(ATTRACTIONS.find(p=>p.id==='akachan-toyosu').official.endsWith('/275'));
  assert.ok(ROUTES.ginza['tower>akachan-toyosu:taxi'].geometry.length>10);

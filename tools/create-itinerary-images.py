@@ -1,6 +1,7 @@
 """정확한 한글 텍스트를 사용하는 일정표 PNG 두 장. python tools/create-itinerary-images.py"""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+import json, subprocess
 
 ROOT=Path(__file__).resolve().parent.parent
 OUT=ROOT/'exports';OUT.mkdir(exist_ok=True)
@@ -18,6 +19,7 @@ def wrap(draw,text,f,width):
  return lines
 
 def rows(variant):
+ if variant=='ginza':return json.loads(subprocess.check_output(['node','tools/itinerary-data.mjs'],cwd=ROOT,text=True,encoding='utf-8'))
  return [
  [('07:00','청주공항 도착 · 출국 수속','neutral'),('09:45','RF322 · 청주공항 출발','neutral'),('11:55','나리타 T3 도착 · 입국·짐·공항 점심','food'),('13:30','공항 → 호텔 · 교통편 미정','neutral'),('15:00~15:30','호텔 체크인 · 짐 정리·수유·휴식','rest'),('16:00~16:50','가미나리몬 → 나카미세 → 센소지','sight'),('17:00','저녁 · 아사쿠사 이마한 / 스키야키','food'),('18:30','스카이트리 외관 · 야경','night'),('18:50','소라마치 쇼핑 · 수유·휴식 포함','shopping'),('20:00','호텔 복귀','neutral')],
  [('08:00','호텔 조식' if variant=='ginza' else '호텔 조식 · 포함 여부 확인','food'),('09:30','호텔 출발 · 지하철 이동','neutral'),('10:20','메이지신궁','sight'),('11:40','점심 · 큐슈 장가라 하라주쿠점 / 라멘','food'),('12:40','하라주쿠 쇼핑 · 한 구역 위주','shopping'),('13:40~14:40','카페 · 아기 낮잠·가족 휴식','rest'),('15:00','하치코 · 스크램블 교차로','sight'),('15:30','시부야 쇼핑','shopping'),('16:30','시부야 스카이 입장 · 일몰·야경','night'),('18:15','저녁 · d47 식당 / 일본 향토요리','food'),('20:15','호텔 복귀','neutral')],
@@ -33,6 +35,10 @@ def create(variant):
  ['츠키지 → 긴자 → 조조지·도쿄타워 → '+('라라포트 도요스' if ginza else '아르카킷 긴시초'),('도요스점 쇼핑·저녁 → 긴자 호텔: 택시 이동' if ginza else '아카짱혼포 → 긴시초 호텔: 도보 복귀'),('도요스 저녁 식당은 미정 · 6인+아기 좌석 확인' if ginza else '철판 식당이 부담되면 같은 건물 오오토야 정식으로 대체 가능')],
  ['11시 체크아웃 후 짐 보관 · 호텔 주변에서 점심과 쇼핑','14시대 짐을 찾아 공항 이동 · 16시 전후 T3 도착 목표','버스·직통열차·전용차 미정 · 실제 편과 항공사 수속 마감 확인']]
  titles=['아사쿠사 · 스카이트리','메이지신궁 · 하라주쿠 · 시부야','츠키지 · 긴자 · 도쿄타워 · 아기용품','긴자 · 점심 · 나리타공항 · 귀국']
+ if ginza:
+  notes[0]=['센소지 → 택시 → 빈쵸 소라마치6층 저녁 → 쇼핑·수유 → 스카이트리 야경','빈쵸 성인6+아기1·유아 의자 예약 문의 · 피곤하면 쇼핑·야경 단축']
+  notes[1]=['메이지신궁 → 빌즈 오모테산도7층 → 주변 쇼핑·낮잠 → 택시 → 시부야','빌즈·d47 6인+아기 좌석 예약 문의 · 16:30 시부야 스카이 입장 유지']
+  notes[2]=['츠키지 → 긴자 쇼핑·낮잠 → 조조지·시바공원·도쿄타워 → 택시 → 도요스','18시 버바검프 저녁 → 19시30분 아카짱혼포 · 라라포트1관3층','식당 예약·유아 의자 확인 · 아기 컨디션에 따라 공원·쇼핑 단축']
  data=rows(variant);W=1500
  # Draw into a tall canvas and crop to measured content.
  im=Image.new('RGB',(W,4400),BG);d=ImageDraw.Draw(im)

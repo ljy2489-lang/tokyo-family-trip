@@ -19,7 +19,52 @@ export function makeDays(variant){
  [s('d3-depart','hotel','09:00',0,'walk'),s('d3-market','tsukiji','09:30',30,ginza?'walk':'taxi','혼잡한 시장은 유모차와 일행 이동 주의'),s('d3-brunch','sushizanmai','10:00',60,'walk','임산부는 충분히 익힌 새우·붕장어·계란 등 메뉴 확인'),s('d3-ginza','ginza','11:15',90,'taxi','백화점·브랜드를 한두 곳만 선택'),s('d3-lunch','keitei','13:00',60,'walk','마츠야 8층. 예약 불가 안내, 대기 확인'),s('d3-rest','matsuya','14:00',60,'walk','수유·이유식·아기 낮잠·임산부 휴식',{isRest:true,costYen:900}),s('d3-zojo','zojoji','16:00',25,'taxi','15:30 전후 출발. 폐문 시 외관 사진으로 전환'),s('d3-shiba','shiba','16:30',25,'walk','유모차 가능한 포장길 위주'),s('d3-tower','tower','17:00',20,'walk','전망대 입장 없이 외관·야경'),s('d3-aka','akachan','18:15',75,'taxi','18:00~18:15 도착 목표. 60~90분 쇼핑. 편집에서 다른 날로 이동 가능'),s('d3-dinner','kotegaeshi','19:30',60,'walk','철판과 아기 거리 확보. 대안: 같은 건물 오오토야'),s('d3-end','hotel',ginza?'21:00':'20:45',0,ginza?'taxi':'walk','귀국 짐 정리. 피로 누적 시 쇼핑·식사 단축 제안')],
  returnDay(variant)
  ][i]}));
- return upgradeConfirmedTrip(ginza?upgradeToyosuPlan(days):days,variant);
+ return upgradeFamilyMeals(upgradeConfirmedTrip(ginza?upgradeToyosuPlan(days):days,variant),variant);
+}
+// Apply once to saved plans, preserving custom places/times, moved shopping and completion.
+export function upgradeFamilyMeals(days,variant){
+ const out=structuredClone(days);if(variant!=='ginza')return out;
+ const changes={
+  'd1-checkin':{stay:45},
+  'd1-kami':{time:'16:15'},'d1-naka':{time:'16:30',stay:15},'d1-senso':{time:'16:55',stay:20,note:'본당 관람 마감 여부 확인. 늦으면 경내·외관 위주로 짧게 관광.'},
+  'd1-meal':{placeId:'bincho-solamachi',time:'17:45',stay:75,mode:'taxi',note:'센소지 → 소라마치로 택시 2대 이동. 빈쵸 6층 · 성인6+아기1, 유아 의자·좌석 예약 확인.'},
+  'd1-sola':{time:'19:15',stay:20,mode:'walk',note:'같은 쇼핑몰에서 수유·기저귀·짧은 쇼핑. 피곤하면 바로 호텔로.'},
+  'd1-sky':{time:'19:45',stay:20,mode:'walk',note:'식사 후 스카이트리 외관 야경. 전망대 입장 없음.'},'d1-end':{time:'20:45'},
+  'd2-meiji':{stay:60},'d2-lunch':{placeId:'bills-omotesando',time:'12:00',stay:75,note:'메이지신궁 남쪽 입구로 돌아와 오모카도7층 빌즈에서 점심. 6인+아기·유아 의자 예약 문의.'},
+  'd2-hara':{placeId:'omokado',time:'13:30',stay:30,note:'점심 먹은 건물과 메이지진구마에 주변 위주 쇼핑. 다케시타거리 왕복은 생략 가능.'},
+  'd2-rest':{placeId:'omokado',time:'14:00',stay:60,note:'하라주쿠역 쪽으로 되돌아가지 않고 근처 실내 카페에서 낮잠·수유·임산부 휴식. 좌석 현장 선택.'},
+  'd2-hachi':{time:'15:30',stay:15},'d2-shop':{time:'15:50',stay:20},
+  'd3-depart':{time:'09:30'},'d3-market':{time:'10:00',stay:40},'d3-ginza':{time:'12:30',stay:45},'d3-rest':{time:'13:30',stay:60},
+  'd3-zojo':{time:'15:15',stay:25,note:'긴자에서 택시 2대. 조조지·시바공원·도쿄타워를 한 구역으로 묶어 짧게 관광.'},
+  'd3-shiba':{time:'16:00',stay:25},'d3-tower':{time:'16:45',stay:30,note:'외관 사진·해 질 무렵 풍경. 아기 컨디션에 따라 산책 단축.'},
+  'd3-dinner':{placeId:'bubbagump-toyosu',time:'18:00',stay:75,mode:'taxi',note:'도쿄타워 → 라라포트 도요스 택시 2대. 쇼핑 전에 저녁 · 키즈체어·6인+아기 좌석 예약 문의.'},
+  'd3-aka':{time:'19:30',stay:60,mode:'walk',note:'저녁 뒤 같은 라라포트1관3층에서 아기용품 쇼핑. 최소 필요한 물품부터, 피곤하면 단축.'},
+  'd3-end':{time:'21:00',note:'택시 2대로 호텔 복귀·귀국 짐 정리.'},
+  'd4-shopping':{time:'13:15',stay:30}
+ };
+ // Only replace superseded default restaurants, not a family's individually chosen restaurant.
+ const allowed={'d1-meal':['imahan','bincho-solamachi'],'d2-lunch':['jangara','bills-omotesando'],'d3-dinner':['toyosu-dinner','kotegaeshi','bubbagump-toyosu'],'d2-hara':['harajuku','omokado'],'d2-rest':['omotesando','omokado']};
+ const oldTimes={'d1-kami':['16:00'],'d1-naka':['16:10'],'d1-senso':['16:30'],'d1-meal':['17:00'],'d1-sola':['18:50'],'d1-sky':['18:30'],'d1-end':['20:00'],'d2-lunch':['11:40'],'d2-hara':['12:40'],'d2-rest':['13:40'],'d2-hachi':['15:00'],'d2-shop':['15:30'],'d3-depart':['09:00'],'d3-market':['09:30'],'d3-ginza':['12:30'],'d3-rest':['14:00'],'d3-zojo':['16:00'],'d3-shiba':['16:30'],'d3-tower':['17:00'],'d3-dinner':['19:30'],'d3-aka':['18:15'],'d3-end':['21:00'],'d4-shopping':['13:00']};
+ for(const day of out){
+  for(const stop of day.stops){
+   const c=changes[stop.id];if(!c)continue;
+   const expectedDay=stop.id.slice(0,2);if(day.id!==expectedDay)continue;
+   if(allowed[stop.id]&&!allowed[stop.id].includes(stop.placeId))continue;
+   if(c.placeId===stop.placeId)continue;
+   const patch={...c};if(patch.time&&oldTimes[stop.id]&&!oldTimes[stop.id].includes(stop.time))delete patch.time;
+   const previousNote=stop.note;if(previousNote&&patch.note&&previousNote!==patch.note)stop.noteBeforeFamilyMeals=previousNote;Object.assign(stop,patch);
+   if(previousNote&&previousNote!==c.note&&!/^(센소지|메이지신궁|도쿄타워|같은 쇼핑몰|식사 후|점심 먹은|하라주쿠역|긴자에서|저녁 뒤|택시 2대|本堂)/.test(previousNote)&&/가족 메모|우리 가족/.test(previousNote))stop.note+=' · '+previousNote;
+  }
+  if(day.id==='d1'){
+   const meal=day.stops.find(s=>s.id==='d1-meal');
+   if(meal?.placeId==='bincho-solamachi'){const sky=day.stops.findIndex(s=>s.id==='d1-sky'),sola=day.stops.findIndex(s=>s.id==='d1-sola');if(sky>=0&&sola>sky){const [item]=day.stops.splice(sola,1);day.stops.splice(sky,0,item);}}
+  }
+  if(day.id==='d3'){
+   const dinner=day.stops.findIndex(s=>s.id==='d3-dinner'),shop=day.stops.findIndex(s=>s.id==='d3-aka');
+   if(dinner>=0&&shop>=0&&shop<dinner&&day.stops[dinner].placeId==='bubbagump-toyosu'){const [item]=day.stops.splice(dinner,1);day.stops.splice(shop,0,item);}
+  }
+ }
+ return out;
 }
 export const FLIGHTS={outbound:{number:'RF322',from:'청주',to:'나리타 T3',departure:'09:45',arrival:'11:55',minutes:130},inbound:{number:'RF323',from:'나리타 T3',to:'청주',departure:'18:55',arrival:'21:30',minutes:155}};
 const returnDay=variant=>[
@@ -69,7 +114,7 @@ export const HOTEL_COMPARISON=[{name:'JAL 시티 도요스',per:529858,total:317
 export const PREP=[
  ['priority','공항 왕복 교통편 예약','6명+아기+짐 수용 차량, 아기 카시트, 나리타 T3 도착·출발. RF322 11:55 도착 / RF323 18:55 출발. 귀국일 16시 전후 공항 도착 목표','https://www.narita-airport.jp/en/access/'],
  ['priority','시부야 스카이 2/8 16:30 예약','현재 공식 안내는 2주 전 판매. 2027-01-25 전후 판매 조건·시각 재확인. 6인 입장권과 영유아 규정 확인','https://www.shibuya-scramble-square.com/sky/ticket/'],
- ['priority','이마한 6인+아기 좌석 예약','아기 동반은 1층 안내 확인. 저녁 메뉴·가격·서비스료·취소 규정 확인','https://www.asakusaimahan.co.jp/'],
+ ['priority','식당 6인+아기 좌석 확인','일정 속 식당의 단체 좌석·유아 의자·유모차·이유식·취소 조건 확인. 예약 가능한 곳은 미리 예약',''],
  ['priority','임산부 항공사 탑승 규정 확인','에어로케이 RF322/RF323. 임신 주수별 진단서·동의서 및 보험 보장 조건은 항공사에 확인',''],
  ['priority','호텔 아기 침대·조식·객실 확인','긴자 인터내셔널: 금연 스탠더드 더블룸3개, 조식은 호텔 이용. 11시 체크아웃·당일 짐 보관 가능. 아기 침구·엘리베이터 확인',''],
  ...['성인 6명 여권','아기 여권','항공권 예약 확인·아기 항공료','호텔 예약 확인','여행자보험','eSIM 또는 로밍','엔화 환전','해외 결제 카드'].map(x=>['departure',x,'유효기간·예약 명의·이용 조건 확인','']),

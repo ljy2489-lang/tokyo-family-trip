@@ -1,5 +1,6 @@
 // Official pages checked 2026-12-10. Future operating dates remain unconfirmed.
 // Coordinates are approximate address/building references, not verified entrances.
+import {FAMILY_RESTAURANTS} from './family-restaurants.js';
 const checked = '2026-12-10';
 const source = (label, url) => ({ label, url, checked });
 const unknownFacilities = {
@@ -80,8 +81,8 @@ export const RESTAURANTS = [
     id:'keitei',name:'케이테이 마츠야 긴자점',ja:'恵亭 松屋銀座店',en:'Keitei Matsuya Ginza',score:4.4,foodType:'돈카츠 정식',
     lat:35.67237,lng:139.76645,address:'東京都中央区銀座3-6-1 松屋銀座本店8F',description:'마쓰야 긴자 8층 돈카츠 식당. 공식 안내는 38석·전석 금연·예약 불가입니다.',
     highlights:['백화점 8층', '전석 금연', '좌석 예약 불가'],hours:'11:00~22:00 (L.O.21:00). 일요일·연휴 마지막 날 21:30까지 (L.O.20:30).',closed:'마쓰야 긴자 휴관일에 준함.',
-    official:'https://wako-group.co.jp/shop/detai/shop_1128/',sources:[source('공식 점포·시설·지도','https://wako-group.co.jp/shop/detai/shop_1128/'),source('공식 점포에서 연결된 그랜드 메뉴 PDF','https://wako-group.co.jp/wp/wp-content/uploads/2025/11/ginza_grand.pdf')],
-    facilities:{reservation:'불가 (공식 안내)',group:'38석. 가족 동시 착석·테이블 연결은 확인 필요'},
+    official:'https://wako-group.co.jp/shop/detai/shop_1128/',sources:[{label:'마츠야 공식 유아 의자·어린이 메뉴',url:'https://www.matsuyaginza.com/en/ginza/restaurant/keitei',checked:'2026-12-11'},source('공식 점포·시설·지도','https://wako-group.co.jp/shop/detai/shop_1128/'),source('공식 점포에서 연결된 그랜드 메뉴 PDF','https://wako-group.co.jp/wp/wp-content/uploads/2025/11/ginza_grand.pdf')],
+    facilities:{highchair:'있음 (마츠야 공식)',children:'어린이 메뉴 있음 (마츠야 공식)',stroller:'직원에게 문의 (마츠야 공식)',reservation:'불가 (공식 안내)',group:'38석. 가족 동시 착석·테이블 연결은 확인 필요'},
     menus:[menu('가고시마 흑돼지 안심카츠 정식',4000,'공식 연결 메뉴 PDF 세금 포함·2026-12-10 확인'),menu('가고시마 흑돼지 등심카츠 정식',3550,'공식 연결 메뉴 PDF 세금 포함·2026-12-10 확인'),menu('안심카츠·대하 튀김 모둠',3280,'공식 연결 메뉴 PDF 세금 포함·2026-12-10 확인')],mealRange:[2500,4000],
     notes:['좌표는 공식 점포의 내장 지도 중심을 반올림한 건물 위치입니다.', '백화점 수유실·화장실 이용 층과 유모차 동선은 시설 안내에서 추가 확인하세요.'],
   }),
@@ -112,4 +113,5 @@ export const RESTAURANTS = [
     menus:[menu('닭고기와 채소 흑초 정식',1060,'공식 해당 지점 세금 포함·2026-12-10 확인'),menu('오토야 런치 정식',980,'공식 해당 지점 세금 포함·2026-12-10 확인'),menu('고등어 숯불구이 정식',1230,'공식 해당 지점 세금 포함·2026-12-10 확인')],mealRange:[980,1500],alternatives:['kotegaeshi'],
     notes:['테이블 배치·어린이 의자·유모차 입장은 공식 지점 페이지로 확인되지 않아 미확인으로 표시했습니다.'],
   }),
+ ...FAMILY_RESTAURANTS.map(base),
 ].map(({score, ...record}) => record);
